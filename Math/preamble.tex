@@ -1,0 +1,170 @@
+% =================================================================
+% PREAMBLE: PACKAGES AND SETUP (FINAL PROFESSIONAL VERSION)
+% =================================================================
+
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+% --- Encoding and Fonts ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % clean scalable font
+\usepackage{microtype}        % improves spacing and justification
+
+% --- Page Layout ---
+\usepackage[
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm,
+    headheight=15pt
+]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+% --- Colors ---
+\usepackage{xcolor}
+\definecolor{PrimaryBlue}{HTML}{0A2463}
+\definecolor{AccentRed}{HTML}{D8315B}
+\definecolor{LightGray}{HTML}{F0F0F0}
+\definecolor{TextColor}{HTML}{333333}
+\definecolor{coverblue}{RGB}{30,60,150}
+\definecolor{covergreen}{RGB}{50,150,120}
+\definecolor{coverred}{RGB}{200,50,50}
+\definecolor{myblue}{RGB}{40,80,200}
+\definecolor{myred}{RGB}{200,40,40}
+\definecolor{mygreen}{RGB}{40,150,70}
+\definecolor{mypurple}{RGB}{130,40,200}
+\color{TextColor}
+
+% --- Math Packages ---
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{siunitx}         % proper SI units
+\usepackage{physics}         % shortcuts
+\numberwithin{equation}{chapter}
+
+% --- Graphics and Plots ---
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.markings,positioning,shapes.geometric,intersections,matrix}
+\usepgfplotslibrary{fillbetween, groupplots, statistics}
+
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{1/(#2*sqrt(2*pi)) * exp(-((x-#1)^2)/(2*#2^2))}%
+}
+
+% --- Theorem Environments ---
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, theorems}
+
+% Custom theorem style
+\newtcbtheorem[number within=chapter]{theorem}{Theorem}%
+{colback=LightGray!20, colframe=PrimaryBlue, fonttitle=\bfseries, sharp corners}{th}
+\newtcbtheorem[number within=chapter]{definition}{Definition}%
+{colback=LightGray!20, colframe=mygreen, fonttitle=\bfseries, sharp corners}{def}
+\newtcbtheorem[number within=chapter]{notation}{Notation}%
+{colback=LightGray!20, colframe=mypurple, fonttitle=\bfseries, sharp corners}{nt}
+\newtcbtheorem[number within=chapter]{proposition}{Proposition}%
+{colback=LightGray!20, colframe=coverred, fonttitle=\bfseries, sharp corners}{prop}
+\newtcbtheorem[number within=chapter]{corollary}{Corollary}%
+{colback=LightGray!20, colframe=AccentRed, fonttitle=\bfseries, sharp corners}{cor}
+\newtcbtheorem[number within=chapter]{lemma}{Lemma}%
+{colback=LightGray!20, colframe=myblue, fonttitle=\bfseries, sharp corners}{lem}
+
+% Proof environment in a styled box
+\renewenvironment{proof}[1][Proof]{%
+  \begin{tcolorbox}[colback=white, colframe=PrimaryBlue!70,
+    title={#1}, fonttitle=\bfseries, sharp corners, boxrule=0.6pt]}%
+  {\hfill$\blacksquare$\end{tcolorbox}}
+
+% TikZ styles
+\tikzset{
+    m-node/.style={circle, draw, thick, fill=white, minimum size=20pt, inner sep=2pt},
+    m-arrow/.style={-{Stealth[length=8pt, width=6pt]}, thick, draw=PrimaryBlue},
+    m-line/.style={thick, draw=TextColor},
+    highlight-area/.style={fill=AccentRed, opacity=0.3}
+}
+
+% --- Captions ---
+\usepackage{caption}
+\usepackage{parskip}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist[itemize]{label=\textbullet,topsep=3pt,itemsep=3pt}
+
+% --- Quotes ---
+\usepackage{csquotes}
+
+% --- Chapter and Section Styling ---
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{myblue}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{myred}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{mygreen}}{\thesubsection}{1em}{}
+
+% --- Header and Footer ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % clear all header/footer
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[RE]{\leftmark}
+\fancyhead[LO]{\rightmark}
+
+% --- Redefine plain style (used at chapter starts) ---
+\fancypagestyle{plain}{%
+  \fancyhf{} % clear everything
+  \fancyfoot[C]{\thepage} % only page number at bottom center
+  \renewcommand{\headrulewidth}{0pt} % no header line
+  \renewcommand{\footrulewidth}{0pt} % no footer line
+}
+
+% --- Prevent extra blank pages between chapters ---
+\let\cleardoublepage\clearpage
+
+% --- TOC Styling ---
+\usepackage{tocloft}
+\renewcommand{\cftchapfont}{\bfseries\color{PrimaryBlue}}
+\renewcommand{\cftsecfont}{\color{TextColor}}
+\renewcommand{\cftchappagefont}{\bfseries\color{PrimaryBlue}}
+
+% --- Hyperlinks ---
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=myblue,
+  citecolor=mygreen,
+  urlcolor=mypurple,
+  pdftitle={Beautiful Math: A Visual Guide},
+  pdfauthor={Hiluf Abay},
+  pdfsubject={A visual exploration of key mathematical concepts.},
+  pdfkeywords={Math, Geometry, Algebra, Calculus, Probability, Visualization}
+}
+
+% --- Algorithms ---
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algrenewcommand\alglinenumber[1]{\scriptsize #1}
+\algrenewcommand\algorithmiccomment[1]{\hfill{\color{AccentRed}\(\triangleright\) #1}}
+
+% --- Marginal Notes ---
+\usepackage{marginnote}
+\newcommand{\sidecomment}[1]{\marginnote{\scriptsize\color{AccentRed}#1}}
+
+% --- Index and Glossary ---
+\usepackage{imakeidx}
+\makeindex
+\usepackage[acronym]{glossaries}
+\makeglossaries
+
+% --- Epigraphs for Chapter Openings ---
+\usepackage{epigraph}
+\setlength{\epigraphwidth}{0.7\textwidth}
+\renewcommand{\epigraphflush}{center}
+
+% --- Paragraphs without indentation ---
+\setlength{\parindent}{0pt}
+\usepackage{parskip}

@@ -1,0 +1,426 @@
+\chapter{Algebra and Numbers}
+
+Algebra is often described as the unifying language of mathematics.
+It provides rules for manipulating symbols, but also bridges arithmetic, geometry, 
+and analysis.
+In this chapter we explore famous formulas and identities that reveal 
+the power of algebra to condense complex truths into compact expressions.
+
+\section{The Fundamental Theorem of Arithmetic}
+
+One of the most profound and deceptively simple results in mathematics is the \emph{Fundamental Theorem of Arithmetic (FTA)}:
+
+\begin{theorem}{Fundamental Theorem of Arithmetic}{fta}
+Every integer $n > 1$ can be written uniquely (up to the order of factors) as a product of prime numbers:
+\begin{equation}
+n = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}, \qquad p_i \text{ distinct primes},\;
+a_i \geq 1.
+\label{eq:fta}
+\end{equation}
+\end{theorem}
+
+This statement has two parts: existence and uniqueness. We prove each separately.
+
+\subsection*{Proof of Existence}
+
+We proceed by strong induction.
+
+\begin{itemize}
+\item Base case: $n=2$ is prime, so the factorization exists.
+\item Inductive step: Suppose every integer $2 \leq m < n$ can be factored into primes.
+If $n$ is prime, we are done. If not, then $n=ab$ with $1 < a,b < n$.
+By induction, both $a$ and $b$ factor into primes, so $n$ does as well.
+\end{itemize}
+
+Thus, every integer greater than $1$ can be expressed as a product of primes.
+
+\subsection*{Proof of Uniqueness}
+
+Suppose we have two factorizations:
+\begin{equation}
+n = p_1p_2\cdots p_k = q_1q_2\cdots q_m,
+\label{eq:twofact}
+\end{equation}
+where all $p_i,q_j$ are primes.
+Since $p_1 \mid q_1q_2\cdots q_m$, Euclid's Lemma implies $p_1$ divides some $q_j$. But $q_j$ is prime, so $p_1 = q_j$.
+Canceling, we repeat the argument until all primes match. Hence the factorization is unique up to order.
+
+\subsection*{Visualizing Prime Factorization}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9, every node/.style={circle,draw}]
+\node {60}
+  child {node {2}
+    child {node {30}
+      child {node {2}
+        child {node {15}
+          child {node {3}}
+          child {node {5}}
+        }
+      }
+    }
+  };
+\end{tikzpicture}
+\captionof{figure}{A factor tree for $60 = 2 \times 2 \times 3 \times 5$.}
+\end{center}
+
+Factor trees always terminate in primes, illustrating the existence part of the theorem.
+Uniqueness means that no matter which branch you split first (e.g., $60=6\times 10$ or $60=30\times 2$), the final primes are the same.
+
+\subsection*{Prime Factor Lattices}
+
+\begin{center}
+\begin{tikzpicture}
+  \node (n) at (0,0) {$60$};
+  \node (a) at (-2,-1.5) {$6$};
+  \node (b) at (2,-1.5) {$10$};
+  \node (c) at (-3,-3) {$2$};
+  \node (d) at (-1,-3) {$3$};
+  \node (e) at (1,-3) {$2$};
+  \node (f) at (3,-3) {$5$};
+  \draw (n) -- (a);
+  \draw (n) -- (b);
+  \draw (a) -- (c);
+  \draw (a) -- (d);
+  \draw (b) -- (e);
+  \draw (b) -- (f);
+\end{tikzpicture}
+\captionof{figure}{Different paths of factorization of $60$ lead to the same primes: $2,2,3,5$.}
+\end{center}
+
+\subsection*{Applications and “Oww” Moments}
+
+\begin{enumerate}
+\item \textbf{Greatest Common Divisor (GCD).} If $m=\prod p_i^{a_i}$ and $n=\prod p_i^{b_i}$, then
+\[
+\gcd(m,n) = \prod p_i^{\min(a_i,b_i)}.
+\]
+This makes computing GCDs conceptually simple and links directly to the Euclidean Algorithm.
+\item \textbf{Cryptography.} The security of RSA encryption relies on the fact that while multiplying primes is easy, reversing the process (factoring large numbers) is computationally hard.
+The “innocent” theorem \eqref{eq:fta} underpins modern digital security.
+\item \textbf{Building Blocks of Integers.} Just as molecules are built from atoms, integers are built from primes.
+This analogy captures the essence of uniqueness and the atomic role of primes.
+\end{enumerate}
+
+The Fundamental Theorem of Arithmetic reveals that beneath the infinite complexity of numbers lies a rigid skeleton: every number has exactly one prime DNA.
+This structure is the foundation of number theory and echoes across mathematics—from the security of your bank transactions to the patterns in music and nature.
+
+\subsubsection*{Application: RSA Encryption and the Power of Primes}
+
+The Fundamental Theorem of Arithmetic is not just a number-theory curiosity.
+It powers the security of the digital world. The RSA cryptosystem, one of the first public-key encryption schemes, relies directly on the uniqueness of prime factorization.
+
+\paragraph{Step 1: Choose two large primes.}
+For illustration we pick small primes:
+\[
+p=61, \quad q=53.
+\]
+Compute their product:
+\begin{equation}
+N = pq = 61 \times 53 = 3233.
+\label{eq:rsa_modulus}
+\end{equation}
+This number $N$ is public.
+Its prime factors $p$ and $q$ are kept secret.
+
+\paragraph{Step 2: Compute Euler’s totient.}
+\begin{equation}
+\varphi(N) = (p-1)(q-1) = 60 \times 52 = 3120.
+\label{eq:rsa_totient}
+\end{equation}
+
+\paragraph{Step 3: Choose a public key $e$.}
+Pick $e$ coprime to $\varphi(N)$:
+\[
+e=17.
+\]
+
+\paragraph{Step 4: Compute the private key $d$.}
+We need $d$ such that
+\begin{equation}
+ed \equiv 1 \pmod{\varphi(N)}.
+\label{eq:rsa_inverse}
+\end{equation}
+Using the extended Euclidean algorithm, one finds
+\[
+d=2753.
+\]
+
+\paragraph{Step 5: Encryption.}
+To send a message $M$ (with $0<M<N$), compute
+\begin{equation}
+C \equiv M^e \pmod{N}.
+\label{eq:rsa_encrypt}
+\end{equation}
+For example, let $M=123$. Then
+\[
+C = 123^{17} \bmod 3233 = 855.
+\]
+
+\paragraph{Step 6: Decryption.}
+The receiver computes
+\begin{equation}
+M \equiv C^d \pmod{N}.
+\label{eq:rsa_decrypt}
+\end{equation}
+Indeed,
+\[
+M = 855^{2753} \bmod 3233 = 123,
+\]
+recovering the original message.
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.6cm, every node/.style={rectangle,rounded corners,draw,align=center}]
+\node (p) {Choose primes $p,q$};
+\node[right=4cm of p] (N) {Compute $N=pq$ (public)};
+\node[below=of p] (phi) {Compute $\varphi(N)=(p-1)(q-1)$};
+\node[right=4cm of phi] (keys) {Choose $e$, find $d$ with $ed\equiv 1 \pmod{\varphi(N)}$};
+\node[below=of phi] (enc) {Encrypt $M$ by $C\equiv M^e \pmod{N}$};
+\node[right=4cm of enc] (dec) {Decrypt $C$ by $M\equiv C^d \pmod{N}$};
+\draw[->] (p) -- (N);
+\draw[->] (p) -- (phi);
+\draw[->] (phi) -- (keys);
+\draw[->] (keys) -- (dec);
+\draw[->] (enc) -- (dec);
+\end{tikzpicture}
+\captionof{figure}{RSA workflow: factorization is easy in one direction (multiplying $p,q$) but infeasible in reverse (factoring $N$).}
+\end{center}
+
+Multiplying two primes is easy;
+factoring their product back into primes is hard. This asymmetry, guaranteed by the Fundamental Theorem of Arithmetic, is the foundation of modern cryptography.
+Every time you shop online, log in securely, or send an encrypted message, you are relying on the fact that nobody can quickly factor a number with hundreds of digits.
+The “DNA of numbers” turns out to be the lock and key of the digital age.
+
+\section{Cardano’s Formula for Cubics: Cracking the Impossible}
+
+For centuries, quadratic equations were well understood, but the cubic $ax^3+bx^2+cx+d=0$ resisted all attempts.
+In the early 1500s, Scipione del Ferro discovered a solution for certain special cubics, which Niccolò Tartaglia extended.
+Gerolamo Cardano published the full method in his 1545 \emph{Ars Magna}, marking a milestone in algebra.
+
+\subsection*{Step 1: Depressed Cubic}
+
+Given the general cubic
+\begin{equation}
+ax^3+bx^2+cx+d=0, \quad a\neq 0,
+\label{eq:general_cubic}
+\end{equation}
+divide through by $a$ to make it monic:
+\[
+x^3+px^2+qx+r=0.
+\]
+Next, substitute
+\begin{equation}
+x=y-\frac{p}{3},
+\label{eq:depress_sub}
+\end{equation}
+which eliminates the quadratic term, yielding the \emph{depressed cubic}:
+\begin{equation}
+y^3+py+q=0.
+\label{eq:depressed}
+\end{equation}
+
+\subsection*{Step 2: Clever Substitution}
+
+Cardano’s key idea was to suppose $y=u+v$.
+Substituting into \eqref{eq:depressed} gives
+\[
+(u+v)^3+p(u+v)+q=0.
+\]
+Expanding:
+\[
+u^3+v^3+(3uv+p)(u+v)+q=0.
+\]
+If we require
+\begin{equation}
+3uv+p=0,
+\label{eq:uv_cond}
+\end{equation}
+then the middle term vanishes, leaving
+\begin{equation}
+u^3+v^3+q=0.
+\label{eq:uv_eq}
+\end{equation}
+
+Thus $u^3$ and $v^3$ are roots of the quadratic
+\begin{equation}
+z^2+qz-\left(\frac{p}{3}\right)^3=0.
+\label{eq:quadratic_uv}
+\end{equation}
+
+\subsection*{Step 3: The Cubic Formula}
+
+Solving \eqref{eq:quadratic_uv}, we obtain
+\begin{equation}
+u^3=\,-\frac{q}{2}+\sqrt{\left(\frac{q}{2}\right)^2+\left(\frac{p}{3}\right)^3},
+\qquad
+v^3=\,-\frac{q}{2}-\sqrt{\left(\frac{q}{2}\right)^2+\left(\frac{p}{3}\right)^3}.
+\label{eq:uv_solutions}
+\end{equation}
+Hence,
+\begin{equation}
+y=u+v=\sqrt[3]{-\frac{q}{2}+\sqrt{\left(\frac{q}{2}\right)^2+\left(\frac{p}{3}\right)^3}}
++\sqrt[3]{-\frac{q}{2}-\sqrt{\left(\frac{q}{2}\right)^2+\left(\frac{p}{3}\right)^3}}.
+\label{eq:cardano_formula}
+\end{equation}
+Returning to $x$ via \eqref{eq:depress_sub}, this gives the celebrated cubic formula.
+
+\subsubsection*{Worked Example}
+
+Solve
+\[
+x^3-6x+8=0.
+\]
+This is already depressed with $p=-6$, $q=8$.
+Applying \eqref{eq:cardano_formula}:
+\[
+x=\sqrt[3]{-4+\sqrt{(-4)^2+(-2)^3}}+\sqrt[3]{-4-\sqrt{(-4)^2+(-2)^3}}.
+\]
+Simplify:
+\[
+x=\sqrt[3]{-4+\sqrt{16-8}}+\sqrt[3]{-4-\sqrt{16-8}}
+=\sqrt[3]{-4+\sqrt{8}}+\sqrt[3]{-4-\sqrt{8}}.
+\]
+This evaluates to $x=2$. (The other roots can be obtained via cube roots of unity.)
+
+\subsection*{Casus Irreducibilis}
+
+Curiously, when the discriminant
+\begin{equation}
+\Delta=\left(\frac{q}{2}\right)^2+\left(\frac{p}{3}\right)^3
+\label{eq:cubic_discriminant}
+\end{equation}
+is negative, the cubic has three real roots, yet Cardano’s formula involves complex numbers under the square root.
+This phenomenon, called the \emph{casus irreducibilis}, forced mathematicians to take complex numbers seriously long before they were fully accepted.
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=12cm,height=6cm,
+      domain=-4:4,
+      samples=200,
+      axis lines=middle,
+      xlabel={$x$},ylabel={$y$},
+      legend style={at={(0.95,0.95)},anchor=north east}
+    ]
+    \addplot[blue,thick] {x^3-6*x+8};
+    \addlegendentry{$x^3-6x+8$}
+    \addplot[dashed,red] coordinates {(-4,0) (4,0)};
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Graph of $x^3-6x+8$.
+Three real roots exist, but Cardano’s formula introduces complex intermediates.}
+\end{center}
+
+Cardano’s formula was the first great leap beyond quadratics.
+It taught mathematicians that to solve even real problems, one sometimes must journey into the “imaginary.”
+From Renaissance algebra to modern quantum mechanics, this insight echoes: the complex numbers are not optional—they are inevitable.
+
+\section{The Quadratic Formula Revisited: Algebra Meets Geometry}
+
+Every student learns the quadratic formula,
+\begin{equation}
+x=\frac{-b\pm\sqrt{b^2-4ac}}{2a},
+\label{eq:quadratic}
+\end{equation}
+for solving
+\[
+ax^2+bx+c=0, \quad a\neq 0.
+\]
+Yet few realize its depth: it encodes geometry, physics, and optimization in one compact expression.
+
+\subsection*{Algebraic Derivation}
+
+We derive \eqref{eq:quadratic} by completing the square. Starting with
+\[
+ax^2+bx+c=0,
+\]
+divide through by $a$:
+\[
+x^2+\frac{b}{a}x+\frac{c}{a}=0.
+\]
+Bring constant to the right:
+\[
+x^2+\frac{b}{a}x=-\frac{c}{a}.
+\]
+Add $\left(\tfrac{b}{2a}\right)^2$ to both sides:
+\[
+\left(x+\frac{b}{2a}\right)^2=\frac{b^2-4ac}{4a^2}.
+\]
+Taking square roots:
+\[
+x+\frac{b}{2a}=\pm\frac{\sqrt{b^2-4ac}}{2a}.
+\]
+Thus,
+\[
+x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.
+\]
+
+\subsection*{Geometric Meaning}
+
+The quadratic $y=ax^2+bx+c$ is a parabola.
+Solving $ax^2+bx+c=0$ means finding where the parabola crosses the $x$-axis.
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=12cm,height=6cm,
+      domain=-5:5,
+      samples=200,
+      axis lines=middle,
+      xlabel={$x$},ylabel={$y$},
+      legend style={at={(0.95,0.95)},anchor=north east}
+    ]
+    % Example parabola
+    \addplot[blue,thick] {x^2-4*x+3};
+    \addlegendentry{$y=x^2-4x+3$}
+    \addplot[dashed,red] coordinates {(-5,0)(5,0)};
+    \node at (axis cs:1,0.5) {$x=1$};
+    \node at (axis cs:3,0.5) {$x=3$};
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{The parabola $y=x^2-4x+3$ intersects the $x$-axis at $x=1$ and $x=3$, exactly the solutions of the quadratic.}
+\end{center}
+
+\subsection*{The Discriminant: Nature’s Switch}
+
+The expression under the square root, the \emph{discriminant},
+\[
+\Delta = b^2-4ac,
+\]
+controls the geometry:
+\begin{itemize}
+  \item $\Delta>0$: two distinct real roots (parabola crosses twice).
+  \item $\Delta=0$: one repeated real root (parabola touches the axis at its vertex).
+  \item $\Delta<0$: no real roots (parabola lies entirely above or below the axis).
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=14cm,height=6cm,
+      domain=-4:4,
+      samples=200,
+      axis lines=middle,
+      xtick=\empty,ytick=\empty,
+      legend style={at={(0.95,0.95)},anchor=north east}
+    ]
+    \addplot[blue,thick] {x^2-1};
+    \addlegendentry{$\Delta>0$}
+    \addplot[red,thick] {x^2}; \addlegendentry{$\Delta=0$}
+    \addplot[green!70!black,thick] {x^2+1}; \addlegendentry{$\Delta<0$}
+    \addplot[dashed,black] coordinates {(-4,0)(4,0)};
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{The discriminant decides how the parabola meets the $x$-axis: two points, one tangent, or none.}
+\end{center}
+
+\subsection*{Applications}
+
+\begin{enumerate}
+  \item \textbf{Projectile motion.} The trajectory of a ball thrown is parabolic;
+the quadratic formula tells you when it hits the ground.
+  \item \textbf{Optimization.} The vertex $x=-\tfrac{b}{2a}$ gives the maximum or minimum of a parabola—essential in economics, physics, and engineering.
+  \item \textbf{Signal processing.} Quadratic equations appear in resonance conditions and filter design.
+\end{enumerate}
+
+The quadratic formula is not just a classroom tool—it is the bridge between algebra and geometry.
+It shows how symbolic manipulation connects with the visual world: equations become curves, and solutions become intersections.
+Every time you solve $ax^2+bx+c=0$, you are watching algebra draw a picture.

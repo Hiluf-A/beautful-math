@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{book}
+
+% Load preamble with packages, colors, theorem styles
+\input{preamble}
+
+\title{Mathematics: The Universal Language of Patterns}
+\author{Hiluf Abay}
+\date{\today}
+
+\begin{document}
+
+% -------------------------------------------------
+% FRONT MATTER (roman page numbers)
+% -------------------------------------------------
+\pagenumbering{roman}
+
+% Custom Title Page
+\input{titlepage}
+
+% Dedication
+\cleardoublepage
+\include{chapters/dedication}
+
+% Table of Contents
+\cleardoublepage
+\tableofcontents
+
+% Preface
+\cleardoublepage
+\include{chapters/preface}
+
+% Introduction (still part of front matter but included in ToC)
+
+
+% -------------------------------------------------
+% MAIN MATTER (arabic page numbers)
+% -------------------------------------------------
+\cleardoublepage
+\pagenumbering{arabic}
+
+\include{chapters/intro}
+\include{chapters/geometry}
+\include{chapters/algebra}
+\include{chapters/calculus}
+\include{chapters/probability}
+\include{chapters/conclusion}
+
+
+\end{document}

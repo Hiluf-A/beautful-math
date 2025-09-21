@@ -1,0 +1,441 @@
+\chapter{Calculus Foundations}
+
+Calculus, developed in the 17th century by Isaac Newton and Gottfried Wilhelm Leibniz,
+is one of the crowning achievements of mathematics. It connects discrete and continuous
+quantities, makes precise the concept of change, and provides a systematic language for
+the geometry of curves and the physics of motion.
+
+\section{Limits and Motion: Zeno’s Paradox to Instantaneous Speed}
+
+\subsection*{Zeno’s Paradox: Infinity Tamed}
+
+Zeno of Elea argued that Achilles could never overtake the tortoise, because he must first reach halfway, then halfway again, ad infinitum. The paradox arises from the fear of infinity.
+
+But the modern notion of a \emph{limit} dissolves the paradox. Consider the geometric series:
+\begin{equation}
+S = 1+\tfrac{1}{2}+\tfrac{1}{4}+\tfrac{1}{8}+\cdots.
+\label{eq:zeno_series}
+\end{equation}
+Though infinitely many terms appear, the partial sums converge:
+\[
+S_n=1-\left(\tfrac{1}{2}\right)^n, \qquad \lim_{n\to\infty} S_n=2.
+\]
+\begin{center}
+    
+
+\begin{tikzpicture}[scale=1]
+  % Base square
+  \draw[thick] (0,0) rectangle (4,4);
+
+  % Halving regions with nice colors
+  \fill[blue!30]   (0,0) rectangle (2,4) node[midway]{\Large $\tfrac{1}{2}$};
+  \fill[red!30]    (2,0) rectangle (3,4) node[midway]{\Large $\tfrac{1}{4}$};
+  \fill[green!30]  (3,0) rectangle (3.5,4) node[midway]{\Large $\tfrac{1}{8}$};
+  \fill[yellow!50] (3.5,0) rectangle (3.75,4) node[midway]{\Large $\tfrac{1}{16}$};
+  \fill[orange!60] (3.75,0) rectangle (3.875,4) node[midway]{\Large $\tfrac{1}{32}$};
+
+  % Draw faint guiding lines to the infinite side
+  \draw[dashed,gray] (3.875,0) -- (3.875,4);
+  \draw[dotted,gray] (3.95,0) -- (3.95,4);
+  \draw[dotted,gray] (3.99,0) -- (3.99,4);
+
+  % Annotation
+  \node[below=1cm of {(2,0)}, align=center, text width=10cm] 
+    {\textit{Adding $\tfrac{1}{2}+\tfrac{1}{4}+\tfrac{1}{8}+\cdots$ fills the entire square.}};
+\end{tikzpicture}
+
+\captionof{figure}{Visual proof of convergence: repeatedly halving a square fills it completely. Infinity can add to a finite whole.}
+\end{center} 
+
+Infinity is not chaos but structure, and limits make it precise.
+
+\subsection*{The Squeeze Theorem: $\lim_{x\to 0}\frac{\sin x}{x}=1$}
+
+One of the most elegant limits in calculus is
+\begin{equation}
+\lim_{x\to 0}\frac{\sin x}{x}=1.
+\label{eq:sin_limit}
+\end{equation}
+
+\paragraph{Geometric proof.} On the unit circle, for $0<x<\tfrac{\pi}{2}$,
+\[
+\sin x < x < \tan x.
+\]
+Dividing through by $\sin x$ gives
+\[
+1<\frac{x}{\sin x}<\frac{1}{\cos x}.
+\]
+Taking reciprocals,
+\[
+\cos x<\frac{\sin x}{x}<1.
+\]
+As $x\to 0$, both bounds approach 1, so by the \emph{Squeeze Theorem}, the limit is 1.
+
+\begin{center}
+\begin{tikzpicture}[scale=3]
+  \draw[thick] (0,0) circle(1);
+  \draw[->] (-0.2,0) -- (1.2,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.2) node[above] {$y$};
+  \draw[thick,blue] (0,0)--({cos(30)},{sin(30)});
+  \draw[dashed,red] (0,0)--(1,{tan(30)});
+  \draw[dashed,green!70!black] (0,0)--(0,{sin(30)});
+  \node at (0.15,0.08) {$x$};
+\end{tikzpicture}
+\captionof{figure}{Geometric intuition: $\sin x < x < \tan x$ near the origin.}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=12cm,height=6cm,
+      domain=-1.5:1.5,
+      samples=200,
+      axis lines=middle,
+      xlabel={$x$},ylabel={$\tfrac{\sin x}{x}$},
+      ymin=0.5,ymax=1.5,
+      legend style={at={(0.95,0.95)},anchor=north east}
+    ]
+    \addplot[blue,thick] {sin(deg(x))/x};
+    \addplot[dashed,red] coordinates {(-1.5,1)(1.5,1)};
+    \addlegendentry{$\sin x / x$}
+    \addlegendentry{Limit line $y=1$}
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Graphical view of $\sin x/x$. As $x\to 0$, the curve approaches 1.}
+\end{center}
+
+\subsection*{Instantaneous Velocity: Secants Becoming Tangents}
+
+Suppose $s(t)=5t^2$ models the height of a ball. The average velocity from $t=3$ to $t=3+h$ is
+\begin{equation}
+v_{\text{avg}}=\frac{s(3+h)-s(3)}{h}=\frac{5(3+h)^2-45}{h}.
+\end{equation}
+Simplify:
+\[
+v_{\text{avg}}=\frac{30h+5h^2}{h}=30+5h.
+\]
+Taking the limit as $h\to 0$:
+\begin{equation}
+v(3)=\lim_{h\to 0}(30+5h)=30.
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=12cm,height=7cm,
+      domain=0:6,
+      samples=200,
+      axis lines=middle,
+      xlabel={$t$},ylabel={$s(t)$},
+      legend style={at={(0.5,-0.15)},anchor=north,legend columns=2}, % legend below
+      clip=false
+    ]
+    % main curve
+    \addplot[blue,thick] {5*x^2};
+    \addlegendentry{$s(t)=5t^2$}
+
+    % secant lines
+    \addplot[green!60!black, dashed] { (5*(6^2)-45)/(6-3)*(x-3)+45};
+    \addlegendentry{Secant $h=3$}
+
+    \addplot[orange,dashed] { (5*(4^2)-45)/(4-3)*(x-3)+45};
+    \addlegendentry{Secant $h=1$}
+
+    % tangent
+    \addplot[red,thick] {10*3*(x-3)+45};
+    %\addlegendentry{Tangent ($h \to 0$)}
+
+
+
+    % vertical reference
+    \addplot[dashed,black] coordinates {(3,0)(3,45)};
+    \node at (axis cs:3.3,50) {$v=30$};
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Secant lines approach the tangent as $h\to 0$. Instantaneous velocity emerges as a limit.}
+\end{center}
+
+
+Limits tame infinity, resolve paradoxes, and define change. They show how infinite steps can lead to finite results, how oscillating functions approach precise values, and how motion at an instant emerges from averages. The idea of a limit is the quiet engine behind every derivative, every integral, and every real-world calculation from physics to economics.
+\section{Derivatives and Optimization: Slopes, Change, and Extremes}
+
+\subsection*{From Tangents to Derivatives}
+
+In the 1600s, Newton asked: what is the velocity of a falling apple at a single instant? Leibniz asked: how fast does $y$ change when $x$ changes by an infinitesimal? Their answers converged into the concept of the \emph{derivative}.
+
+The slope of a curve $y=f(x)$ at $x=a$ is the limit of secant slopes:
+\begin{equation}
+f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}.
+\label{eq:derivative_def}
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=12cm,height=6cm,
+      domain=0:5,
+      samples=200,
+      axis lines=middle,
+      xlabel={$x$},ylabel={$y$},
+      legend style={at={(0.95,0.95)},anchor=north east}
+    ]
+    \addplot[blue,thick] {0.2*x^2+1};
+    \addlegendentry{$y=f(x)$}
+    \addplot[green,dashed] {( (0.2*(4^2)+1- (0.2*(2^2)+1))/(4-2))*(x-2)+(0.2*(2^2)+1)};
+    \addlegendentry{Secant}
+    \addplot[red,thick] {0.4*2*(x-2)+(0.2*(2^2)+1)};
+    \addlegendentry{Tangent at $x=2$}
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{The tangent line is the limit of secants as two points on the curve merge into one.}
+\end{center}
+
+\subsection*{Derivative of $\sin x$: A Famous Example}
+
+We now prove
+\begin{equation}
+\frac{d}{dx}\sin x=\cos x.
+\label{eq:sin_derivative}
+\end{equation}
+
+By definition,
+\[
+\frac{d}{dx}\sin x = \lim_{h\to 0}\frac{\sin(x+h)-\sin x}{h}.
+\]
+Using the sine addition formula,
+\[
+\sin(x+h)=\sin x\cos h+\cos x\sin h.
+\]
+So,
+\[
+\frac{\sin(x+h)-\sin x}{h}=\sin x\frac{\cos h-1}{h}+\cos x\frac{\sin h}{h}.
+\]
+Taking limits as $h\to 0$:
+\[
+\lim_{h\to 0}\frac{\cos h-1}{h}=0, \qquad \lim_{h\to 0}\frac{\sin h}{h}=1.
+\]
+Thus,
+\[
+\frac{d}{dx}\sin x = \cos x.
+\]
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=12cm,height=6cm,
+      domain=-6.28:6.28,
+      samples=200,
+      axis lines=middle,
+      xlabel={$x$},ylabel={$y$},
+      legend style={at={(0.95,0.95)},anchor=north east}
+    ]
+    \addplot[blue,thick] {sin(deg(x))};
+    \addlegendentry{$y=\sin x$}
+    \addplot[red,thick] {cos(deg(x))};
+    \addlegendentry{$y=\cos x$ (derivative)}
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{The derivative of $\sin x$ is $\cos x$: slopes of $\sin x$ align perfectly with $\cos x$.}
+\end{center}
+
+\subsection*{Optimization: Maximum Area with Fixed Perimeter}
+
+Suppose you have $100$ meters of fencing to build a rectangular pen. What dimensions maximize the area?
+
+Let length be $x$, width be $y$. Then perimeter:
+\[
+2x+2y=100 \quad\Rightarrow\quad y=50-x.
+\]
+Area:
+\[
+A(x)=x(50-x)=50x-x^2.
+\]
+Derivative:
+\[
+A'(x)=50-2x.
+\]
+Setting $A'(x)=0$ gives $x=25$, $y=25$. The maximal area is
+\[
+A_{\max}=25\cdot 25=625.
+\]
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=12cm,height=7cm,
+      domain=0:50,
+      samples=300,
+      axis lines=middle,
+      xlabel={$x$},ylabel={$A(x)$},
+      grid=both,
+      minor tick num=1,
+      grid style={line width=0.2pt, draw=gray!30},
+      major grid style={line width=0.4pt, draw=gray!50},
+      legend style={at={(0.5,-0.2)},anchor=north,legend columns=1},
+      clip=false,
+      enlargelimits
+    ]
+
+    % Main parabola
+    \addplot[blue,thick] {50*x - x^2};
+    \addlegendentry{$A(x) = 50x - x^2$}
+
+    % Vertical dashed line at max
+    \addplot[dashed,red] coordinates {(25,0)(25,625)};
+
+    % Mark maximum point
+    \addplot[only marks,mark=*,mark size=2.5pt,color=red] coordinates {(25,625)};
+    \node[above right,red] at (axis cs:25,625) {Maximum at $x=25$};
+
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Optimization with derivatives: the square encloses the largest area for a given perimeter.}
+\end{center}
+
+
+Derivatives capture change. They turn secants into tangents, slopes into instantaneous rates, and word problems into precise optimization. From designing maximum-volume packaging to modeling population growth, derivatives tell us not just how things are, but how they are changing. They transform static equations into living dynamics.
+
+\section*{Taylor Series and Approximations: Predicting with Infinity}
+
+\subsection*{From Polynomials to Functions}
+
+Quadratics and cubics are familiar friends. But what if we could approximate \emph{any} smooth function by a polynomial? This is the idea of a \emph{Taylor series}, named after Brook Taylor (1715). If all derivatives of $f(x)$ exist at $x=a$, then
+\begin{equation}
+f(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\frac{f^{(3)}(a)}{3!}(x-a)^3+\cdots.
+\label{eq:taylor}
+\end{equation}
+
+When $a=0$, this becomes the \emph{Maclaurin series}.
+
+\subsection*{Example 1: Exponential Function}
+
+The exponential is special because all its derivatives are the same:
+\[
+f(x)=e^x, \quad f^{(n)}(0)=1.
+\]
+So,
+\begin{equation}
+e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots.
+\label{eq:exponential_series}
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=12cm,height=6cm,
+      domain=-3:3,
+      samples=200,
+      axis lines=middle,
+      xlabel={$x$},ylabel={$y$},
+      legend style={at={(0.95,0.95)},anchor=north east}
+    ]
+    \addplot[blue,thick] {exp(x)};
+    \addlegendentry{$e^x$}
+    \addplot[red,dashed] {1+x};
+    \addlegendentry{$1+x$}
+    \addplot[green!70!black,dashed] {1+x+x^2/2};
+    \addlegendentry{Quadratic approx.}
+    \addplot[orange,dashed] {1+x+x^2/2+x^3/6};
+    \addlegendentry{Cubic approx.}
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Successive Maclaurin approximations of $e^x$. Higher-degree polynomials hug the curve more closely near $x=0$.}
+\end{center}
+
+\subsection*{Example 2: The Sine Function}
+
+Since
+\[
+f(x)=\sin x, \quad f^{(0)}(0)=0, \; f'(0)=1, \; f''(0)=0, \; f^{(3)}(0)=-1, \; \dots,
+\]
+the Maclaurin series alternates:
+\begin{equation}
+\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!}+\cdots.
+\label{eq:sin_series}
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=13cm,height=7cm,
+      domain=-7:7,
+      samples=400,
+      axis lines=middle,
+      xlabel={$x$},ylabel={$y$},
+      grid=both,
+      minor tick num=1,
+      grid style={line width=0.2pt, draw=gray!30},
+      major grid style={line width=0.4pt, draw=gray!50},
+      legend style={at={(0.5,-0.2)},anchor=north,legend columns=2},
+      clip=false
+    ]
+
+    % True sine function
+    \addplot[blue,very thick] {sin(deg(x))};
+    \addlegendentry{$\sin x$}
+
+    % Linear approx
+    \addplot[red,dashed,thick] {x};
+    \addlegendentry{1st order: $x$}
+
+    % 3rd order
+    \addplot[green!70!black,dashed,thick] {x - x^3/6};
+    \addlegendentry{3rd order}
+
+    % 5th order
+    \addplot[orange,dashed,thick] {x - x^3/6 + x^5/120};
+    \addlegendentry{5th order}
+
+    % 7th order
+    \addplot[purple,dashed,thick] {x - x^3/6 + x^5/120 - x^7/5040};
+    \addlegendentry{7th order}
+
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Taylor polynomial approximations of $\sin x$ at $x=0$. 
+As the degree increases, the approximation remains accurate over a wider interval.}
+\end{center}
+
+
+\subsection*{Real-World Application: How Calculators Think}
+
+When you press the $\sin$ button on a calculator, it does not “know” the sine curve. Instead, it computes $\sin x$ using a finite Taylor expansion like \eqref{eq:sin_series}, adding enough terms until the error is below machine precision (often $10^{-12}$ or smaller).
+
+\paragraph{Example.} To compute $\sin 1$ (in radians), take four terms:
+\[
+\sin 1 \approx 1-\frac{1}{3!}+\frac{1}{5!}-\frac{1}{7!} = 0.84147\ldots,
+\]
+matching the true value $0.84147$ to 5 decimal places!
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=13cm,height=7cm,
+      xmin=0.5,xmax=4.5,
+      ymin=1e-7,ymax=1,
+      ymode=log,
+      axis lines=middle,
+      xlabel={Number of terms $n$},
+      ylabel={$|\sin(1)-S_n|$}, % ✅ math inside braces only
+      xtick={1,2,3,4},
+      ytick={1e-6,1e-4,1e-2,1},
+      yticklabels={$10^{-6}$,$10^{-4}$,$10^{-2}$,$1$},
+      grid=both,
+      minor tick num=1,
+      grid style={line width=0.2pt, draw=gray!30},
+      major grid style={line width=0.4pt, draw=gray!50},
+      legend style={at={(0.5,-0.2)},anchor=north,legend columns=1},
+      clip=false
+    ]
+
+    \addplot[blue,thick,mark=*,mark size=3pt] 
+      coordinates {(1,0.1585)(2,0.0083)(3,0.0002)(4,1e-06)};
+    \addlegendentry{$\text{Error in } \sin(1)$} % ✅ force text+math
+
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Error in approximating $\sin(1)$ by Taylor polynomials: each additional term reduces the error by orders of magnitude.}
+\end{center}
+
+
+
+Taylor series allow the finite to grasp the infinite. They let polynomials mimic waves, exponentials, and even planetary trajectories. NASA engineers used them to chart spacecraft courses; your calculator uses them to deliver instant trigonometric values. Every time you compute a sine or exponential, you are harnessing infinity—packaged neatly into a series of terms.

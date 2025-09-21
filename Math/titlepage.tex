@@ -1,0 +1,36 @@
+% --- OPTION 2: MODERN & ASYMMETRIC ---
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+    % This draws the thick blue bar on the left side of the page
+    \fill[PrimaryBlue] (current page.north west) rectangle ([xshift=2cm]current page.south west);
+\end{tikzpicture}
+
+\begin{flushleft}
+\hspace*{2.5cm} % Add horizontal space to clear the blue bar
+\begin{minipage}{0.7\textwidth} % Create a text block
+    \vspace*{4cm}
+
+    % --- Title ---
+    {\Huge \bfseries \color{PrimaryBlue} Mathematics: \par}
+    \vspace{0.3cm}
+    {\Huge \bfseries \color{PrimaryBlue} The Universal Language \par of Patterns \par}
+
+    % --- Decorative Rule ---
+    \vspace{1cm}
+    {\color{AccentRed}\rule{0.4\linewidth}{1.5pt}\par}
+    \vspace{1cm}
+
+    % --- Subtitle ---
+    {\large \itshape \color{TextColor} Exploring a Glimpse of Geometry, Algebra, Calculus, and Probability Through Proofs and Visuals \par}
+
+    \vfill % Pushes author info to the bottom of the minipage
+
+    % --- Author & Date ---
+    {\Large \color{TextColor} Hiluf Abay \par}
+    \vspace{0.2cm}
+    {\large \color{TextColor} \today \par}
+    \vspace{2cm}
+
+\end{minipage}
+\end{flushleft}
+\end{titlepage}
